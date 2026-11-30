@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "Baozi Store API",
+    "description": "Requisições da atividade prática. Execute os três POSTs, os GETs e por último os DELETEs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "clienteId",
+      "value": "1"
+    },
+    {
+      "key": "produtoId",
+      "value": "1"
+    },
+    {
+      "key": "pedidoId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Criar cliente de demonstração",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/clientes",
+        "description": "Execute primeiro. Copie o id da resposta para a variável clienteId.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Cliente de demonstração\",\n  \"clienteDesde\": \"2026-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "02 - Criar produto Baozi Tradicional",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/produtos",
+        "description": "Execute após o cliente e copie o id retornado para produtoId.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Baozi Tradicional\",\n  \"preco\": 12.5,\n  \"estoque\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03 - Criar pedido de 3 unidades",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/pedidos",
+        "description": "Atualize os ids no corpo caso não sejam 1. Representa o caso descrito no relatório.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"produto\": {\n    \"id\": 1\n  },\n  \"quantidade\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 - Listar clientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/clientes",
+        "description": ""
+      }
+    },
+    {
+      "name": "04 - Listar produtos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/produtos",
+        "description": ""
+      }
+    },
+    {
+      "name": "04 - Listar pedidos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/pedidos",
+        "description": ""
+      }
+    },
+    {
+      "name": "05 - Consultar clientes por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/clientes/{{clienteId}}",
+        "description": ""
+      }
+    },
+    {
+      "name": "05 - Consultar produtos por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/produtos/{{produtoId}}",
+        "description": ""
+      }
+    },
+    {
+      "name": "05 - Consultar pedidos por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}",
+        "description": ""
+      }
+    },
+    {
+      "name": "06 - Excluir pedido",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}",
+        "description": ""
+      }
+    },
+    {
+      "name": "07 - Excluir produto",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/produtos/{{produtoId}}",
+        "description": ""
+      }
+    },
+    {
+      "name": "08 - Excluir cliente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/clientes/{{clienteId}}",
+        "description": ""
+      }
+    }
+  ]
+}
